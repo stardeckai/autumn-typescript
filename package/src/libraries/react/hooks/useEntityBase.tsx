@@ -34,7 +34,7 @@ export const useEntityBase = ({
   track: (params: TrackParams) => void;
 } => {
   const { client } = useContext(AutumnContext);
-  const queryKey = ["entity", entityId, params?.expand, ...(extraQueryKeys ?? [])];
+  const queryKey = ["entity", entityId, JSON.stringify(client.customerData), params?.expand, ...(extraQueryKeys ?? [])];
 
   const context = useAutumnContext({
     AutumnContext,
@@ -63,6 +63,7 @@ export const useEntityBase = ({
   const { data, error, isLoading, mutate } = useSWR(queryKey, fetchEntity, {
     fallbackData: null,
     shouldRetryOnError: false,
+    keepPreviousData: true,
     onErrorRetry: (error: any, key: any, config: any) => {
       if (error.code == "entity_not_found") {
         return false;
@@ -111,7 +112,7 @@ export const useEntityBase = ({
   }
 
   return {
-    entity: error ? null : data,
+    entity: data ?? null,
     isLoading,
     error,
     refetch: mutate,

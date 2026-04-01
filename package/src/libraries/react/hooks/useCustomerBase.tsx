@@ -160,7 +160,7 @@ export const useCustomerBase = <
 	}
 
 	const baseUrl = client?.backendUrl || "";
-	const queryKey = ["customer", baseUrl, params?.expand, ...(params?.extraQueryKeys ?? [])];
+	const queryKey = ["customer", baseUrl, JSON.stringify(client?.customerData), params?.expand, ...(params?.extraQueryKeys ?? [])];
 
 	const fetchCustomer = async () => {
 		const { data, error } = await client!.createCustomer<T>({
@@ -185,14 +185,12 @@ export const useCustomerBase = <
 		isLoading,
 		mutate,
 	} = useSWR(queryKey, fetchCustomer, {
-		// Default to 5 minutes
 		fallbackData: null,
-		swrConfig: {
-			shouldRetryOnError: false,
-			refreshInterval: 0,
-			dedupingInterval: 2000,
-			...params?.swrConfig,
-		},
+		shouldRetryOnError: false,
+		refreshInterval: 0,
+		dedupingInterval: 2000,
+		keepPreviousData: true,
+		...params?.swrConfig,
 	});
 
 	const autumnFunctions = useAutumnBase({
@@ -202,7 +200,7 @@ export const useCustomerBase = <
 	});
 
 	return {
-		customer: error ? null : customer,
+		customer: customer ?? null,
 		isLoading,
 		error,
 		refetch: mutate as () => Promise<ExpandedCustomer<T> | null>,

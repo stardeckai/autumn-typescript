@@ -212,7 +212,7 @@ export const usePricingTableBase = ({
   };
 
   const { data, error, mutate } = useSWR<Product[], AutumnError>(
-    ["pricing-table", client.backendUrl],
+    ["pricing-table", client.backendUrl, JSON.stringify(client.customerData)],
     fetcher,
     { ...defaultSWRConfig }
   );
