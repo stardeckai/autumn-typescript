@@ -32,7 +32,7 @@ export const useAnalytics = (params: QueryParams) => {
 	};
 
 	const { data, error, mutate } = useSWR<QueryResult, AutumnError>(
-		["analytics", params.featureId, params.range],
+		["analytics", client.backendUrl, JSON.stringify(client.customerData), params.featureId, params.range],
 		fetcher,
 		{
 			refreshInterval: 0,

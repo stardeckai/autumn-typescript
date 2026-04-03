@@ -40,6 +40,8 @@ export const useAggregateEvents = (
 	const { data, error, mutate } = useSWR<EventAggregationResponse, AutumnError>(
 		[
 			"eventAggregate",
+			client.backendUrl,
+			JSON.stringify(client.customerData),
 			params.featureId,
 			params.groupBy,
 			params.range,

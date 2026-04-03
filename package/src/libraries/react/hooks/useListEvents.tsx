@@ -52,7 +52,7 @@ export const useListEvents = (
 		EventsListResponse,
 		AutumnError
 	>(
-		["eventList", params.featureId, startDate, endDate, offset, limit],
+		["eventList", client.backendUrl, JSON.stringify(client.customerData), params.featureId, startDate, endDate, offset, limit],
 		fetcher,
 		{
 			dedupingInterval: 2000,

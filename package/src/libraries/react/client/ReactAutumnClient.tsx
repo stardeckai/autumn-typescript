@@ -297,6 +297,7 @@ export class AutumnClient implements IAutumnClient {
 				body: body ? JSON.stringify(body) : undefined,
 				headers: await this.getHeaders(),
 				credentials: includeCredentials ? "include" : "omit",
+				cache: "no-store",
 			});
 
 			const loggedError = this.suppressLogs

@@ -9,7 +9,7 @@ export const useProductsBase = ({ client }: { client: AutumnClient }) => {
     return data?.list || [];
   };
 
-  const queryKey = [`products`];
+  const queryKey = ["products", client.backendUrl, JSON.stringify(client.customerData)];
 
   const { data, error, isLoading } = useSWR(queryKey, fetcher, {
     refreshInterval: 0,
